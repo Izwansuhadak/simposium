@@ -1,0 +1,1438 @@
+<!DOCTYPE html>
+<html lang="ms" class="scroll-smooth overflow-x-hidden">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <title>Simposium Fikrah Siddiq Fadzil (SAF) 2026 | UNISEL</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts: Inter & Amiri for Jawi Header -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        unisel: {
+                            blue: '#005691',
+                            cyan: '#00A3E0',
+                            lightblue: '#0284C7',
+                            gold: '#C5912B',
+                            goldlight: '#F7E7C4',
+                            amber: '#D4AF37',
+                            bglight: '#FAFAFB'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        arabic: ['Amiri', 'serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .jawi-text {
+            font-family: 'Amiri', serif;
+            direction: rtl;
+            unicode-bidi: embed;
+        }
+        
+        .glass-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+        }
+
+        .gradient-gold-border {
+            border-image: linear-gradient(to right, #C5912B, #F7E7C4, #C5912B) 1;
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #00A3E0;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #005691;
+        }
+
+        /* Modal animation */
+        .modal-enter {
+            opacity: 0;
+            transform: scale(0.95);
+        }
+        .modal-enter-active {
+            opacity: 1;
+            transform: scale(1);
+            transition: opacity 200ms ease-out, transform 200ms ease-out;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-amber-400 selection:text-slate-950 overflow-x-hidden">
+
+    <!-- Navigation Bar -->
+    <nav class="sticky top-0 z-50 bg-gradient-to-r from-sky-700 via-cyan-700 to-blue-800 border-b-2 border-amber-400 text-white shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                
+                <!-- Brand Logos & Title -->
+                <div class="flex items-center space-x-3">
+                    <div class="flex items-center justify-center gap-2 bg-white/95 px-3 py-1.5 rounded-xl shadow-inner">
+                        <img src="https://saf.unisel.edu.my/wp-content/uploads/sites/4/2026/07/IPKSF_Logo.png" alt="Logo IPKSF" class="h-8 sm:h-9 w-auto object-contain" onerror="this.src='https://placehold.co/120x60/ffffff/005691?text=IPKSF'">
+                        <div class="h-5 w-px bg-slate-300"></div>
+                        <img src="https://saf.unisel.edu.my/wp-content/uploads/sites/4/2026/07/UNISEL_Logo.png" alt="Logo UNISEL" class="h-8 sm:h-9 w-auto object-contain" onerror="this.src='https://placehold.co/120x60/ffffff/005691?text=UNISEL'">
+                    </div>
+                    
+                    <div class="hidden xl:block leading-tight">
+                        <span class="text-[10px] uppercase tracking-widest text-amber-200 font-bold block">Simposium Fikrah Siddiq Fadzil</span>
+                        <a href="#" class="font-extrabold text-sm text-white hover:text-amber-200 transition">
+                            (SAF 1.0) 2026
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Desktop Menu Links -->
+                <div class="hidden lg:flex items-center space-x-2 xl:space-x-4 text-xs xl:text-sm font-semibold">
+                    <a href="#pengenalan" class="hover:text-amber-200 transition px-2 py-1 rounded">Pengenalan</a>
+                    <a href="#objektif" class="hover:text-amber-200 transition px-2 py-1 rounded">Objektif</a>
+                    <a href="#tentatif" class="hover:text-amber-200 transition px-2 py-1 rounded">Atur Cara</a>
+                    <a href="#tarikh" class="hover:text-amber-200 transition px-2 py-1 rounded">Tarikh Penting</a>
+                    <a href="#subtema" class="hover:text-amber-200 transition px-2 py-1 rounded">Sub-Tema</a>
+                    <a href="#buku-rujukan" class="hover:text-amber-200 transition px-2 py-1 rounded">Buku Rujukan</a>
+                    <a href="#panduan-penulisan" class="hover:text-amber-200 transition px-2 py-1 rounded">Panduan</a>
+                    <a href="#hubungi" class="hover:text-amber-200 transition px-2 py-1 rounded">Urus Setia</a>
+                </div>
+
+                <!-- Quick Action Buttons -->
+                <div class="hidden sm:flex items-center gap-2">
+                    <button onclick="openSubmissionModal()" class="bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-500 hover:to-amber-600 text-slate-950 font-extrabold px-4 py-2 rounded-full shadow-md transition transform hover:scale-105 text-xs sm:text-sm flex items-center gap-2">
+                        <i class="fa-solid fa-paper-plane text-slate-950"></i>
+                        <span>Hantar Abstrak</span>
+                    </button>
+                </div>
+
+                <!-- Mobile Menu Hamburger Button -->
+                <div class="lg:hidden flex items-center">
+                    <button id="mobileMenuBtn" aria-label="Buka Menu" class="text-white hover:text-amber-200 focus:outline-none p-2 rounded-lg bg-sky-800/60 border border-sky-600">
+                        <i class="fa-solid fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Drawer -->
+        <div id="mobileMenu" class="hidden lg:hidden bg-sky-900/95 border-b-2 border-amber-400 px-4 pt-3 pb-6 space-y-2 shadow-2xl backdrop-blur-md">
+            <a href="#pengenalan" class="mobile-nav-link block py-2 px-3 rounded-lg text-white font-medium hover:bg-sky-800 hover:text-amber-200 border-b border-sky-800">Pengenalan</a>
+            <a href="#objektif" class="mobile-nav-link block py-2 px-3 rounded-lg text-white font-medium hover:bg-sky-800 hover:text-amber-200 border-b border-sky-800">Objektif</a>
+            <a href="#tentatif" class="mobile-nav-link block py-2 px-3 rounded-lg text-white font-medium hover:bg-sky-800 hover:text-amber-200 border-b border-sky-800">Atur Cara Program</a>
+            <a href="#tarikh" class="mobile-nav-link block py-2 px-3 rounded-lg text-white font-medium hover:bg-sky-800 hover:text-amber-200 border-b border-sky-800">Tarikh Penting</a>
+            <a href="#subtema" class="mobile-nav-link block py-2 px-3 rounded-lg text-white font-medium hover:bg-sky-800 hover:text-amber-200 border-b border-sky-800">Sub-Tema (15)</a>
+            <a href="#buku-rujukan" class="mobile-nav-link block py-2 px-3 rounded-lg text-white font-medium hover:bg-sky-800 hover:text-amber-200 border-b border-sky-800">Buku Rujukan (12)</a>
+            <a href="#panduan-penulisan" class="mobile-nav-link block py-2 px-3 rounded-lg text-white font-medium hover:bg-sky-800 hover:text-amber-200 border-b border-sky-800">Panduan Penulisan</a>
+            <a href="#hubungi" class="mobile-nav-link block py-2 px-3 rounded-lg text-white font-medium hover:bg-sky-800 hover:text-amber-200">Urus Setia</a>
+            
+            <div class="pt-3 flex flex-col gap-2">
+                <button onclick="openSubmissionModal()" class="w-full text-center bg-gradient-to-r from-amber-400 to-amber-500 text-slate-950 font-black py-2.5 rounded-xl shadow-lg flex items-center justify-center gap-2 text-sm">
+                    <i class="fa-solid fa-paper-plane"></i>
+                    <span>Borang Pembantu Penghantaran</span>
+                </button>
+                <button onclick="copyToClipboard('saf@unisel.edu.my', 'E-mel rasmi')" class="w-full text-center bg-sky-800 text-amber-300 font-bold py-2.5 rounded-xl border border-sky-600 flex items-center justify-center gap-2 text-xs">
+                    <i class="fa-solid fa-copy"></i>
+                    <span>Salin Emel: saf@unisel.edu.my</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="relative bg-gradient-to-b from-sky-50 via-white to-slate-100 text-slate-900 overflow-hidden py-10 sm:py-16 lg:py-20 border-b-4 border-amber-400">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            
+            <div class="text-center max-w-4xl mx-auto space-y-6">
+                
+                <!-- Call For Papers Badge -->
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-100 border-2 border-amber-400 text-amber-900 text-xs sm:text-sm font-extrabold tracking-wide shadow-sm">
+                    <i class="fa-solid fa-bullhorn text-amber-600"></i> PANGGILAN KERTAS KERJA | TERBUKA KEPADA SEMUA PENYELIDIK
+                </div>
+
+                <!-- Arabic / Jawi Title -->
+                <div class="jawi-text text-3xl sm:text-5xl lg:text-6xl text-amber-600 font-bold leading-relaxed pt-2">
+                    سيمفوسيوم فكره صدیق فاضل
+                </div>
+
+                <!-- Main Official Title -->
+                <h1 class="text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-black tracking-tight text-sky-900 uppercase leading-tight">
+                    SIMPOSIUM FIKRAH <br class="hidden sm:inline">
+                    <span class="text-amber-500">SIDDIQ FADZIL <br>(SAF 1.0) 2026</span>
+                </h1>
+
+                <!-- Theme Box -->
+                <div class="bg-gradient-to-r from-sky-700 via-cyan-700 to-blue-800 text-white p-5 sm:p-6 rounded-2xl shadow-xl max-w-3xl mx-auto border-2 border-amber-300 transform hover:scale-[1.01] transition">
+                    <span class="text-amber-300 text-xs sm:text-sm font-extrabold uppercase tracking-widest block mb-1">TEMA SIMPOSIUM</span>
+                    <h2 class="text-xl sm:text-3xl font-black tracking-wide text-white">
+                        SIDDIQ FADZIL & NEGARA MADANI
+                    </h2>
+                </div>
+
+                <!-- Event Details Grid -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 max-w-3xl mx-auto pt-2 text-xs sm:text-sm font-bold text-slate-700">
+                    <div class="bg-white p-3.5 rounded-xl border border-sky-200 shadow-sm flex items-center justify-center gap-3">
+                        <i class="fa-regular fa-calendar-check text-sky-600 text-xl"></i>
+                        <span class="text-slate-800">7 OKTOBER 2026 (RABU)</span>
+                    </div>
+                    <div class="bg-white p-3.5 rounded-xl border border-sky-200 shadow-sm flex items-center justify-center gap-3">
+                        <i class="fa-solid fa-location-dot text-amber-500 text-xl"></i>
+                        <span class="text-slate-800">DEWAN SENAT UNISEL BESTARI JAYA</span>
+                    </div>
+                    <div class="bg-emerald-50 p-3.5 rounded-xl border border-emerald-300 shadow-sm flex items-center justify-center gap-3">
+                        <i class="fa-solid fa-gift text-emerald-600 text-xl"></i>
+                        <span class="text-emerald-900 font-extrabold uppercase">YURAN: PERCUMA</span>
+                    </div>
+                </div>
+
+                <!-- Live Countdown Timer -->
+                <div class="pt-4">
+                    <p class="text-xs sm:text-sm font-bold text-slate-600 uppercase tracking-wider mb-3 flex items-center justify-center gap-2">
+                        <i class="fa-regular fa-clock text-amber-500 text-base"></i> Masa Berbaki Penyerahan Abstrak Lanjutan (Tarikh Akhir: 15 Ogos 2026):
+                    </p>
+                    <div class="grid grid-cols-4 gap-2 sm:gap-4 max-w-md mx-auto">
+                        <div class="bg-slate-900 text-white rounded-2xl p-3 text-center border-2 border-amber-400 shadow-lg">
+                            <span id="cd-days" class="text-2xl sm:text-4xl font-black text-amber-400 block leading-tight">00</span>
+                            <span class="text-[10px] sm:text-xs uppercase font-bold tracking-wider text-slate-300">Hari</span>
+                        </div>
+                        <div class="bg-slate-900 text-white rounded-2xl p-3 text-center border-2 border-amber-400 shadow-lg">
+                            <span id="cd-hours" class="text-2xl sm:text-4xl font-black text-amber-400 block leading-tight">00</span>
+                            <span class="text-[10px] sm:text-xs uppercase font-bold tracking-wider text-slate-300">Jam</span>
+                        </div>
+                        <div class="bg-slate-900 text-white rounded-2xl p-3 text-center border-2 border-amber-400 shadow-lg">
+                            <span id="cd-mins" class="text-2xl sm:text-4xl font-black text-amber-400 block leading-tight">00</span>
+                            <span class="text-[10px] sm:text-xs uppercase font-bold tracking-wider text-slate-300">Minit</span>
+                        </div>
+                        <div class="bg-slate-900 text-white rounded-2xl p-3 text-center border-2 border-amber-400 shadow-lg">
+                            <span id="cd-secs" class="text-2xl sm:text-4xl font-black text-amber-400 block leading-tight">00</span>
+                            <span class="text-[10px] sm:text-xs uppercase font-bold tracking-wider text-slate-300">Saat</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hero Action Buttons -->
+                <div class="pt-2 flex flex-wrap justify-center gap-3">
+                    <a href="#panduan-penulisan" class="bg-sky-700 hover:bg-sky-800 text-white font-bold px-6 py-3 rounded-xl shadow transition flex items-center gap-2 text-sm sm:text-base">
+                        <i class="fa-solid fa-book-open"></i> Panduan Penulisan
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </header>
+
+    <!-- Pengenalan Section -->
+    <section id="pengenalan" class="py-14 sm:py-20 bg-white">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="text-center mb-12">
+                <span class="text-xs font-bold text-sky-700 uppercase tracking-widest bg-sky-100 px-3 py-1 rounded-full border border-sky-300">Latar Belakang</span>
+                <h2 class="text-2xl sm:text-4xl font-extrabold text-sky-900 mt-3">PENGENALAN SIMPOSIUM</h2>
+                <div class="w-20 h-1 bg-amber-400 mx-auto mt-3 rounded-full"></div>
+            </div>
+
+            <div class="prose prose-slate max-w-none space-y-6 text-slate-700 text-sm sm:text-base leading-relaxed">
+                
+                <p class="bg-sky-50/80 p-5 sm:p-6 rounded-2xl border-l-4 border-sky-600 shadow-sm font-medium text-slate-800">
+                    Menerusi simposium ini, inti fikrah Allahyarham Profesor Dato’ Dr Siddiq Fadzil yang berorientasikan visi dan nilai Madani sebagaimana terkandung dalam pelbagai karya dan teks penulisannya akan dianalisa, didokumentasi dan diwacanakan bertujuan meningkatkan kefahaman awam tentang gagasan Madani dari perspektif Dr Siddiq Fadzil. Penyertaan pada simposium ini terbuka kepada semua para penyelidik di dalam negara, di peringkat serantau dan antarabangsa.
+                </p>
+
+                <p style="text-align: justify;">
+                    Fikrah Dr Siddiq Fadzil yang terkandung dalam tulisan beliau yang pelbagai dalam tema dan subjek ilmiah yang luas telah didapati oleh ramai pengkaji mengandungi visi dan nilai Madani yang jelas dan kukuh. Dalam “Nota Penerbit” buku <em>Fikrah Siddiq Fadzil (2022, terbitan Akademi Kajian Ketamadunan, KDH)</em>, Dr Ghazali Basri selaku penyunting membahagikan tema-tema utama pemikiran Dr Siddiq Fadzil dalam karya tersebut kepada empat bahagian iaitu: <strong>Pertama</strong>, Pertumbuhan Budaya dan Peranan Para Ilmuwan; <strong>kedua</strong>, Pemerkasaan Bahasa, Sastera, Budaya dan Transformasi Sosial; <strong>ketiga</strong>, Islam dan Isu-isu Politik dan <strong>keempat</strong>, Cabaran dan Harapan (dalam konteks pemerkasaan umat) (ms.xi).
+                </p>
+
+                <!-- Quote Box 1 -->
+                <blockquote class="my-6 bg-amber-50/80 p-5 sm:p-6 rounded-2xl border border-amber-300 shadow-sm relative">
+                    <i class="fa-solid fa-quote-left text-amber-300 text-3xl absolute top-3 left-3 opacity-40"></i>
+                    <p class="italic text-slate-800 font-serif relative z-10 leading-relaxed">
+                        “...seorang sarjana dalam pelbagai bidang ilmu menghasilkan karya tulis bersifat ensiklopedik. Walaupun pengkhususan kesarjanaan beliau dalam bidang Persuratan Bahasa, Sastera dan Budaya, namun ketokohan beliau dalam penguasaan ilmu menerusi pelbagai disiplin baik di bidang agama (ulum al-din), mahupun dalam ilmu kemanusiaan (human sciences), termasuk bidang pemikiran Islam dan Barat.”
+                    </p>
+                    <span class="block text-right text-xs font-bold text-amber-900 mt-2">— Dr. Ghazali Basri (ms. xi)</span>
+                </blockquote>
+
+                <p style="text-align: justify;">
+                    Telahan Dr Ghazali ini menunjukkan sumbangan fikrah Dr Siddiq Fadzil hari ini menjadi satu sumber kajian bagi tujuan penjanaan pemikiran baru bertujuan memacu kejelasan kefahaman dan sebagai panduan dalam menjayakan kemajuan ummah dalam segenap bidang kehidupan dan ketamadunan termasuk dalam aspek pemikiran Madani.
+                </p>
+
+                <p style="text-align: justify;">
+                    Dalam buku yang sama, menurut Dr Muhammad Nur Manuty dalam “Kata Pengantar” menyatakan ketokohan Dr Siddiq Fadzil dalam bidang ilmu dan sumbangan pemikirannya terzahir jelas dalam perbahasan beliau dalam dua tema kajian berkaitan <strong>Sahwah al-Maqasidiyyah</strong> (kebangkitan maqasidiyyah) dan <strong>Fiqh al-Taayush al-Silmi</strong> (Fiqh Hidup Bersama dalam Kedamaian). Dalam hubungan ini, Dr Muhammad Nur menyatakan:
+                </p>
+
+                <!-- Quote Box 2 -->
+                <div class="grid sm:grid-cols-2 gap-4 my-6">
+                    <div class="bg-white p-5 rounded-2xl border border-sky-200 shadow-sm space-y-2 hover:border-sky-400 transition">
+                        <span class="text-xs font-bold text-sky-700 uppercase tracking-wider block"><i class="fa-solid fa-book-bookmark text-amber-500 mr-1"></i> 1. Sahwah al-Maqasidiyyah</span>
+                        <p class="text-xs sm:text-sm text-slate-700 italic leading-relaxed">
+                            “Nyata sekali bahawa Dato’ Dr Siddiq Fadzil berjaya melakukan pencerahan pemikiran umat Islam di tanah air dalam pelbagai tema yang digarapnya mengenai maqasid al-shariah. Bicaranya menjadi segar kerana pembacaan luas dan mendalam dari segi analisis dan kritikan. Dalam hal ini, beliau berjaya menggabungkan antara al-asalah (warisan) dengan al-mu’asarah (kontemporari).” (ms.xiv)
+                        </p>
+                    </div>
+
+                    <div class="bg-white p-5 rounded-2xl border border-sky-200 shadow-sm space-y-2 hover:border-sky-400 transition">
+                        <span class="text-xs font-bold text-sky-700 uppercase tracking-wider block"><i class="fa-solid fa-handshake text-amber-500 mr-1"></i> 2. Fiqh al-Taayush al-Silmi</span>
+                        <p class="text-xs sm:text-sm text-slate-700 italic leading-relaxed">
+                            “Dato’ Dr Siddiq Fadzil melihat persoalan keamanan hidup bersama antara bangsa dan kaum di negara ini wajar diutamakan dari segi perbahasan. Ia sangat relevan dengan masyarakat berbilang bangsa, kaum, agama dan kebudayaan. Seperti yang telah terjadi selama ini, masyarakat Malaysia kadangkala mengalami provokasi antara kaum dan agama sehingga ia menimbulkan ketegangan.” (ms.xvi)
+                        </p>
+                    </div>
+                </div>
+
+                <p style="text-align: justify;">
+                    Kedua-dua telahan terhadap sumbangan pemikiran Dr Siddiq Fadzil menunjukkan relevensi pemikiran beliau yang tercerna dalam banyak makalah, buku dan penerbitan digali dan dikaji dengan lebih mendalam dan menyorotinya pula dalam konteks keperluan hari ini di Malaysia.
+                </p>
+
+                <p class="font-semibold text-slate-800">
+                    Pemikiran Dr Siddiq Fadzil berkaitan falsafah yang menunjangi perundangan Islam serta teori keamanan dalam masyarakat majmuk adalah amat diperlukan dan mesti diwar-warkan kepada umum kerana ia mengandungi fikrah yang sejajar dengan cita-cita pembinaan negara Madani dalam konteks Malaysia hari ini.
+                </p>
+
+                <div class="bg-gradient-to-r from-sky-700 to-cyan-700 text-white p-6 rounded-2xl shadow-md border-2 border-amber-300 space-y-2">
+                    <h3 class="font-bold text-lg text-amber-200 flex items-center gap-2">
+                        <i class="fa-solid fa-lightbulb"></i> Kepentingan Kajian Fikrah Madani
+                    </h3>
+                    <p class="text-xs sm:text-sm text-sky-50 leading-relaxed">
+                        Oleh itu, kajian yang lebih terperinci dan teratur bagi mendalami Fikrah Madani Dr Siddiq Fadzil amat mustahak dilaksanakan. Menerusinya, fikrah beliau akan menjadi sumber rujukan serta sandaran masyarakat dalam memahami dan menghayati wawasan pembinaan Negara MADANI yang kini menjadi agenda dan keutamaan kerajaan.
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Objektif Section -->
+    <section id="objektif" class="py-14 sm:py-20 bg-slate-100 border-t border-slate-200">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="text-center mb-12">
+                <span class="text-xs font-bold text-sky-700 uppercase tracking-widest bg-sky-100 px-3 py-1 rounded-full border border-sky-300">Matlamat Utama</span>
+                <h2 class="text-2xl sm:text-4xl font-extrabold text-sky-900 mt-3">OBJEKTIF PENGANJURAN</h2>
+                <p class="text-slate-600 text-xs sm:text-sm mt-2 max-w-xl mx-auto">Teras penganjuran Simposium Fikrah Siddiq Fadzil (SAF 1.0) 2026 berlandaskan 5 objektif utama berikut:</p>
+                <div class="w-20 h-1 bg-amber-400 mx-auto mt-3 rounded-full"></div>
+            </div>
+
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                
+                <!-- Obj 1 -->
+                <div class="bg-white p-6 rounded-2xl border-t-4 border-sky-600 shadow-md hover:shadow-xl transition space-y-3">
+                    <div class="w-12 h-12 rounded-xl bg-sky-100 text-sky-700 flex items-center justify-center text-xl font-black">1</div>
+                    <h3 class="font-bold text-slate-900 text-base">Analisa Fikrah Madani</h3>
+                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                        Menganalisa Fikrah Madani dalam pelbagai tema berpandukan sumber penulisan yang dihasilkan oleh Dr Siddiq Fadzil dan relevensinya dalam konteks Malaysia hari ini.
+                    </p>
+                </div>
+
+                <!-- Obj 2 -->
+                <div class="bg-white p-6 rounded-2xl border-t-4 border-amber-500 shadow-md hover:shadow-xl transition space-y-3">
+                    <div class="w-12 h-12 rounded-xl bg-amber-100 text-amber-800 flex items-center justify-center text-xl font-black">2</div>
+                    <h3 class="font-bold text-slate-900 text-base">Dokumentasi Ilmiah</h3>
+                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                        Mendokumentasikan hasil kajian Fikrah Madani Dr Siddiq Fadzil dalam bentuk penerbitan ilmiah yang diperakui.
+                    </p>
+                </div>
+
+                <!-- Obj 3 -->
+                <div class="bg-white p-6 rounded-2xl border-t-4 border-cyan-500 shadow-md hover:shadow-xl transition space-y-3">
+                    <div class="w-12 h-12 rounded-xl bg-cyan-100 text-cyan-800 flex items-center justify-center text-xl font-black">3</div>
+                    <h3 class="font-bold text-slate-900 text-base">Wacana & Kefahaman Awam</h3>
+                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                        Mewacanakan analisa Fikrah Madani Dr Siddiq Fadzil untuk kefahaman dan penghayatan masyarakat.
+                    </p>
+                </div>
+
+                <!-- Obj 4 -->
+                <div class="bg-white p-6 rounded-2xl border-t-4 border-blue-600 shadow-md hover:shadow-xl transition space-y-3">
+                    <div class="w-12 h-12 rounded-xl bg-blue-100 text-blue-800 flex items-center justify-center text-xl font-black">4</div>
+                    <h3 class="font-bold text-slate-900 text-base">Pengkayaan Korpus Kepustakaan</h3>
+                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                        Pengkayaan Korpus Kepustakaan Fikrah Madani Dr Siddiq Fadzil sebagai bahan rujukan utama masyarakat dan akademik.
+                    </p>
+                </div>
+
+                <!-- Obj 5 -->
+                <div class="bg-white p-6 rounded-2xl border-t-4 border-emerald-500 shadow-md hover:shadow-xl transition space-y-3 sm:col-span-2 lg:col-span-1">
+                    <div class="w-12 h-12 rounded-xl bg-emerald-100 text-emerald-800 flex items-center justify-center text-xl font-black">5</div>
+                    <h3 class="font-bold text-slate-900 text-base">Penyebaran Penerbitan</h3>
+                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                        Menyebarkan Fikrah Madani Dr Siddiq Fadzil menerusi penerbitan berimpak tinggi kepada segenap lapisan masyarakat.
+                    </p>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Tentatif Program Section -->
+    <section id="tentatif" class="py-14 sm:py-20 bg-white border-t border-slate-200">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="text-center mb-12">
+                <span class="text-xs font-bold text-sky-700 uppercase tracking-widest bg-sky-100 px-3 py-1 rounded-full border border-sky-300">Atur Cara SAF 1.0</span>
+                <h2 class="text-2xl sm:text-4xl font-extrabold text-sky-900 mt-3">TENTATIF PROGRAM (7 OKTOBER 2026)</h2>
+                <p class="text-slate-600 text-xs sm:text-sm mt-2 max-w-xl mx-auto">Atur cara rasmi bagi sesi pembentangan fizikal di Dewan Senat UNISEL dan hibrid dalam talian:</p>
+                <div class="w-20 h-1 bg-amber-400 mx-auto mt-3 rounded-full"></div>
+            </div>
+
+            <!-- Tentative Timeline List -->
+            <div class="relative border-l-2 border-sky-300 ml-4 sm:ml-32 space-y-6">
+                
+                <div class="relative pl-6 sm:pl-8">
+                    <span class="absolute -left-3 top-1 w-6 h-6 rounded-full bg-sky-600 border-4 border-white shadow"></span>
+                    <span class="hidden sm:inline-block absolute -left-32 top-0 text-xs font-extrabold text-sky-800 bg-sky-50 px-2 py-1 rounded border border-sky-200">08:00 AM</span>
+                    <h4 class="text-base font-bold text-slate-900">Pendaftaran Peserta & Ketibaan Jemputan</h4>
+                    <p class="text-xs text-slate-500">Dewan Senat UNISEL Bestari Jaya & Log Masuk Google Meet.</p>
+                </div>
+
+                <div class="relative pl-6 sm:pl-8">
+                    <span class="absolute -left-3 top-1 w-6 h-6 rounded-full bg-amber-500 border-4 border-white shadow"></span>
+                    <span class="hidden sm:inline-block absolute -left-32 top-0 text-xs font-extrabold text-amber-800 bg-amber-50 px-2 py-1 rounded border border-amber-200">09:00 AM</span>
+                    <h4 class="text-base font-bold text-slate-900">Majlis Pembukaan Rasmi & Ucapan Aluan</h4>
+                    <p class="text-xs text-slate-500">Ucapan Pengarah SAF 2026 (Dr. Muhamad Razak Idris) & Pengurusan Tertinggi UNISEL.</p>
+                </div>
+
+                <div class="relative pl-6 sm:pl-8">
+                    <span class="absolute -left-3 top-1 w-6 h-6 rounded-full bg-sky-600 border-4 border-white shadow"></span>
+                    <span class="hidden sm:inline-block absolute -left-32 top-0 text-xs font-extrabold text-sky-800 bg-sky-50 px-2 py-1 rounded border border-sky-200">10:00 AM</span>
+                    <h4 class="text-base font-bold text-slate-900">Ucap Utama: "Siddiq Fadzil & Wawasan Negara Madani"</h4>
+                    <p class="text-xs text-slate-500">Pembentangan Utama oleh Tokoh Ilmuwan Jemputan & Sesi Soal Jawab.</p>
+                </div>
+
+                <div class="relative pl-6 sm:pl-8">
+                    <span class="absolute -left-3 top-1 w-6 h-6 rounded-full bg-cyan-600 border-4 border-white shadow"></span>
+                    <span class="hidden sm:inline-block absolute -left-32 top-0 text-xs font-extrabold text-cyan-800 bg-cyan-50 px-2 py-1 rounded border border-cyan-200">11:15 AM</span>
+                    <h4 class="text-base font-bold text-slate-900">Sesi Pembentangan Selari I (Parallel Sessions)</h4>
+                    <p class="text-xs text-slate-500">Pembentangan Abstrak Lanjutan mengikut Sub-Tema pilihan (Fizikal & Google Meet).</p>
+                </div>
+
+                <div class="relative pl-6 sm:pl-8">
+                    <span class="absolute -left-3 top-1 w-6 h-6 rounded-full bg-slate-400 border-4 border-white shadow"></span>
+                    <span class="hidden sm:inline-block absolute -left-32 top-0 text-xs font-bold text-slate-600 bg-slate-100 px-2 py-1 rounded">01:00 PM</span>
+                    <h4 class="text-base font-bold text-slate-900">Makan Tengah Hari & Solat Zohor</h4>
+                    <p class="text-xs text-slate-500">Rehat dan sesi rangkaian kerja.</p>
+                </div>
+
+                <div class="relative pl-6 sm:pl-8">
+                    <span class="absolute -left-3 top-1 w-6 h-6 rounded-full bg-cyan-600 border-4 border-white shadow"></span>
+                    <span class="hidden sm:inline-block absolute -left-32 top-0 text-xs font-extrabold text-cyan-800 bg-cyan-50 px-2 py-1 rounded border border-cyan-200">02:15 PM</span>
+                    <h4 class="text-base font-bold text-slate-900">Sesi Pembentangan Selari II</h4>
+                    <p class="text-xs text-slate-500">Sambungan pembentangan penyelidikan para peserta mengikut panel khas.</p>
+                </div>
+
+                <div class="relative pl-6 sm:pl-8">
+                    <span class="absolute -left-3 top-1 w-6 h-6 rounded-full bg-emerald-600 border-4 border-white shadow"></span>
+                    <span class="hidden sm:inline-block absolute -left-32 top-0 text-xs font-extrabold text-emerald-800 bg-emerald-50 px-2 py-1 rounded border border-emerald-200">04:30 PM</span>
+                    <h4 class="text-base font-bold text-slate-900">Majlis Penutup & Sijil Penghargaan</h4>
+                    <p class="text-xs text-slate-500">Rumusan Simposium, Resolusi SAF 2026 & Penyampaian Sijil.</p>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+<!-- MUAT TURUN TEMPLAT SECTION -->
+<section id="muatturun" class="py-16 bg-white border-b border-gray-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="text-center max-w-3xl mx-auto mb-12">
+            <span class="text-xs font-bold text-sky-700 uppercase tracking-widest bg-sky-100 px-3 py-1 rounded-full border border-sky-300">Format & Spesifikasi Penulisan</span>
+            <h2 class="text-2xl sm:text-4xl font-extrabold text-sky-900 mt-3">TEMPLAT MS WORD</h2>
+            <p class="text-slate-600 text-xs sm:text-sm mt-2">Sila muat turun templat abstrak lanjutan mengikut versi pilihan:</p>
+            <div class="w-20 h-1 bg-amber-400 mx-auto mt-3 rounded-full"></div>
+        </div>
+
+        <!-- Download Buttons Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto mb-12">
+           
+            <!-- BM Template Card -->
+            <div class="bg-gradient-to-br from-creamBg to-white p-6 sm:p-8 rounded-3xl border-2 border-gold-400 shadow-md hover:shadow-xl transition-all flex flex-col justify-between">
+                <div>
+                    <div class="flex items-center gap-3 mb-4">
+                        
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-wide text-gold-700">Versi Bahasa Melayu</span>
+                            <h3 class="text-lg font-bold font-serif text-slate-900">Templat Abstrak Lanjutan (BM)</h3>
+                            
+                            <br><br>
+                            <!-- Butang Muat Turun BM -->
+                            <a href="https://saf.unisel.edu.my/wp-content/uploads/sites/4/2026/07/bm.docx" download
+                                class="bg-blue-800 hover:bg-blue-900 text-white font-bold py-3 px-6 rounded-lg shadow-md transition-all">
+                                    Muat Turun Template BM.docx
+                            </a>
+
+
+                        </div>
+                    </div>
+                </div>
+                
+                
+            </div>
+
+            <!-- English Template Card -->
+            <div class="bg-gradient-to-br from-creamBg to-white p-6 sm:p-8 rounded-3xl border-2 border-gold-400 shadow-md hover:shadow-xl transition-all flex flex-col justify-between">
+                <div>
+                   
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-wide text-gold-700">English Version</span>
+                            <h3 class="text-lg font-bold font-serif text-slate-900">Extended Abstract Template (EN)</h3>
+                            <br><br>
+                            
+                            <!-- Butang Muat Turun EN -->
+                            <a href="https://saf.unisel.edu.my/wp-content/uploads/sites/4/2026/07/en.docx" download
+                                class="bg-sky-600 hover:bg-sky-700 text-white font-bold py-3 px-6 rounded-lg shadow-md transition-all">
+                                    Download Template EN.docx
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <button onclick="downloadWordTemplate('en')" 
+                        class="w-full bg-uniselBlue hover:bg-uniselBlue-dark text-white font-bold py-3.5 px-6 rounded-xl shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-3 mt-4">
+                    <i class="fa-solid fa-download text-gold-300"></i>
+                    <span>Download Template (ENG) .DOCX</span>
+                </button>
+            </div>
+        </div>
+
+    <div class="flex justify-center gap-6 mt-10">
+    
+    </div>
+        <!-- Format Guidelines Accordion/Summary -->
+        <div class="max-w-4xl mx-auto bg-slate-900 text-white rounded-2xl p-6 sm:p-8 border border-gold-400/30 shadow-lg">
+            <h4 class="text-sm sm:text-base font-bold font-serif text-center leading-relaxed">
+                <i class="fa-solid fa-circle-info text-gold-300 mr-2"></i> Semua abstrak lanjutan yang diterima akan diterbitkan dalam <strong class="text-gold-300">eProsiding SAF 1.0 2026</strong>. Manuskrip terpilih akan dijemput untuk penerbitan buku bercetak di bawah UNISEL Press.
+            </h4>                
+        </div>
+    </div>
+</section>
+
+
+    <!-- Tarikh Penting Section -->
+    <section id="tarikh" class="py-14 sm:py-20 bg-slate-50 border-t border-slate-200">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="text-center mb-12">
+                <span class="text-xs font-bold text-sky-700 uppercase tracking-widest bg-sky-100 px-3 py-1 rounded-full border border-sky-300">Garis Masa Penyerahan</span>
+                <h2 class="text-2xl sm:text-4xl font-extrabold text-sky-900 mt-3">TARIKH-TARIKH PENTING</h2>
+                <p class="text-slate-600 text-xs sm:text-sm mt-2 max-w-xl mx-auto">Manuskrip yang terpilih akan dimaklumkan kepada e-mel penulis dan tajuknya akan disiarkan dalam laman web ini.</p>
+                <div class="w-20 h-1 bg-amber-400 mx-auto mt-3 rounded-full"></div>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-6 max-w-5xl mx-auto">
+                
+                <!-- Abstrak -->
+                <div class="bg-gradient-to-b from-sky-50 to-white p-6 sm:p-8 rounded-3xl border-2 border-sky-300 shadow-lg relative overflow-hidden text-center group hover:border-amber-400 transition">
+                    <div class="w-16 h-16 bg-sky-600 text-white rounded-2xl flex items-center justify-center text-2xl mx-auto mb-4 shadow-md group-hover:scale-110 transition">
+                        <i class="fa-solid fa-file-lines"></i>
+                    </div>
+                    <span class="text-xs font-extrabold text-amber-600 uppercase tracking-wider block">FASA 1</span>
+                    <h3 class="text-xl font-black text-slate-900 mt-1">PENGHANTARAN ABSTRAK LANJUTAN</h3>
+                    <p class="text-xs text-slate-500 mt-1">Tarikh Akhir Penghantaran Abstrak Lanjutan</p>
+                    <div class="mt-6 inline-block bg-sky-900 text-amber-300 font-extrabold px-5 py-2.5 rounded-full text-base sm:text-lg border border-amber-400 shadow">
+                        15 OGOS 2026
+                    </div>
+                </div>
+
+                <!-- Kertas Kerja Penuh -->
+                <div class="bg-gradient-to-b from-sky-50 to-white p-6 sm:p-8 rounded-3xl border-2 border-sky-300 shadow-lg relative overflow-hidden text-center group hover:border-amber-400 transition">
+                    <div class="w-16 h-16 bg-cyan-600 text-white rounded-2xl flex items-center justify-center text-2xl mx-auto mb-4 shadow-md group-hover:scale-110 transition">
+                        <i class="fa-solid fa-book"></i>
+                    </div>
+                    <span class="text-xs font-extrabold text-amber-600 uppercase tracking-wider block">FASA 2</span>
+                    <h3 class="text-xl font-black text-slate-900 mt-1">PENGHANTARAN SEMULA ABSTRAK LANJUTAN</h3>
+                    <p class="text-xs text-slate-500 mt-1">Tarikh Akhir Manuskrip Edisi Kemaskini</p>
+                    <div class="mt-6 inline-block bg-sky-900 text-amber-300 font-extrabold px-5 py-2.5 rounded-full text-base sm:text-lg border border-amber-400 shadow">
+                        15 SEPTEMBER 2026
+                    </div>
+                </div>
+
+                <!-- Hari Simposium -->
+                <div class="bg-gradient-to-b from-amber-500 to-amber-600 p-6 sm:p-8 rounded-3xl border-2 border-amber-300 shadow-xl relative overflow-hidden text-center text-slate-950 group transform hover:-translate-y-1 transition">
+                    <div class="w-16 h-16 bg-slate-950 text-amber-400 rounded-2xl flex items-center justify-center text-2xl mx-auto mb-4 shadow-md">
+                        <i class="fa-solid fa-users"></i>
+                    </div>
+                    <span class="text-xs font-black text-slate-900 uppercase tracking-wider block">ACARA PUNCAK</span>
+                    <h3 class="text-xl font-black text-slate-950 mt-1">HARI PEMBENTANGAN FIZIKAL & ONLINE</h3>
+                    <p class="text-xs text-slate-900 font-medium mt-1">UNISEL Bestari Jaya | Google Meet</p>
+                    <div class="mt-6 inline-block bg-slate-950 text-amber-300 font-extrabold px-5 py-2.5 rounded-full text-base sm:text-lg border border-amber-400 shadow">
+                        7 OKTOBER 2026
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Sub-Tema Section -->
+    <section id="subtema" class="py-14 sm:py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="text-center max-w-3xl mx-auto mb-10">
+                <span class="text-xs font-bold text-sky-700 uppercase tracking-widest bg-sky-100 px-3 py-1 rounded-full border border-sky-300">Skop Penyelidikan & Penulisan</span>
+                <h2 class="text-2xl sm:text-4xl font-extrabold text-sky-900 mt-3">15 SUB-TEMA SIMPOSIUM</h2>
+                <p class="text-slate-600 text-xs sm:text-sm mt-2">Peserta boleh memilih mana-mana sub-tema kajian di bawah yang berpandukan karya dan pemikiran Prof. Dato' Dr. Siddiq Fadzil:</p>
+                <div class="w-20 h-1 bg-amber-400 mx-auto mt-3 rounded-full"></div>
+            </div>
+
+            <!-- Search Bar -->
+            <div class="max-w-md mx-auto mb-10">
+                <div class="relative">
+                    <input type="text" id="subthemeSearch" onkeyup="filterSubthemes()" placeholder="Cari sub-tema (contoh: Dakwah, Ekonomi, Bahasa)..." class="w-full pl-11 pr-4 py-3 rounded-2xl border-2 border-sky-200 focus:border-amber-400 focus:outline-none shadow-sm text-sm">
+                    <i class="fa-solid fa-magnifying-glass absolute left-4 top-3.5 text-sky-500"></i>
+                </div>
+            </div>
+
+            <!-- Subtheme Grid -->
+            <div id="subthemeGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
+                
+                <div class="subtheme-card bg-slate-50 p-5 rounded-2xl border-2 border-sky-100 hover:border-amber-400 shadow-sm hover:shadow-md transition flex items-start space-x-4">
+                    <span class="w-10 h-10 rounded-xl bg-sky-600 text-white font-extrabold flex items-center justify-center shrink-0 shadow">01</span>
+                    <div><h3 class="font-bold text-slate-900 text-sm sm:text-base uppercase">FALSAFAH NEGARA MADANI</h3></div>
+                </div>
+
+                <div class="subtheme-card bg-slate-50 p-5 rounded-2xl border-2 border-sky-100 hover:border-amber-400 shadow-sm hover:shadow-md transition flex items-start space-x-4">
+                    <span class="w-10 h-10 rounded-xl bg-sky-600 text-white font-extrabold flex items-center justify-center shrink-0 shadow">02</span>
+                    <div><h3 class="font-bold text-slate-900 text-sm sm:text-base uppercase">DAKWAH DAN NEGARA MADANI</h3></div>
+                </div>
+
+                <div class="subtheme-card bg-slate-50 p-5 rounded-2xl border-2 border-sky-100 hover:border-amber-400 shadow-sm hover:shadow-md transition flex items-start space-x-4">
+                    <span class="w-10 h-10 rounded-xl bg-sky-600 text-white font-extrabold flex items-center justify-center shrink-0 shadow">03</span>
+                    <div><h3 class="font-bold text-slate-900 text-sm sm:text-base uppercase">PEMBAHARUAN PEMIKIRAN ISLAM</h3></div>
+                </div>
+
+                <div class="subtheme-card bg-slate-50 p-5 rounded-2xl border-2 border-sky-100 hover:border-amber-400 shadow-sm hover:shadow-md transition flex items-start space-x-4">
+                    <span class="w-10 h-10 rounded-xl bg-sky-600 text-white font-extrabold flex items-center justify-center shrink-0 shadow">04</span>
+                    <div><h3 class="font-bold text-slate-900 text-sm sm:text-base uppercase">PENDIDIKAN HIKMAH MADANI</h3></div>
+                </div>
+
+                <div class="subtheme-card bg-slate-50 p-5 rounded-2xl border-2 border-sky-100 hover:border-amber-400 shadow-sm hover:shadow-md transition flex items-start space-x-4">
+                    <span class="w-10 h-10 rounded-xl bg-sky-600 text-white font-extrabold flex items-center justify-center shrink-0 shadow">05</span>
+                    <div><h3 class="font-bold text-slate-900 text-sm sm:text-base uppercase">KEPIMPINAN MADANI</h3></div>
+                </div>
+
+                <div class="subtheme-card bg-slate-50 p-5 rounded-2xl border-2 border-sky-100 hover:border-amber-400 shadow-sm hover:shadow-md transition flex items-start space-x-4">
+                    <span class="w-10 h-10 rounded-xl bg-sky-600 text-white font-extrabold flex items-center justify-center shrink-0 shadow">06</span>
+                    <div><h3 class="font-bold text-slate-900 text-sm sm:text-base uppercase">MASYARAKAT MAJMUK DAN KEHARMONIAN MADANI</h3></div>
+                </div>
+
+                <div class="subtheme-card bg-slate-50 p-5 rounded-2xl border-2 border-sky-100 hover:border-amber-400 shadow-sm hover:shadow-md transition flex items-start space-x-4">
+                    <span class="w-10 h-10 rounded-xl bg-sky-600 text-white font-extrabold flex items-center justify-center shrink-0 shadow">07</span>
+                    <div><h3 class="font-bold text-slate-900 text-sm sm:text-base uppercase">PEMIKIRAN EKONOMI MADANI</h3></div>
+                </div>
+
+                <div class="subtheme-card bg-slate-50 p-5 rounded-2xl border-2 border-sky-100 hover:border-amber-400 shadow-sm hover:shadow-md transition flex items-start space-x-4">
+                    <span class="w-10 h-10 rounded-xl bg-sky-600 text-white font-extrabold flex items-center justify-center shrink-0 shadow">08</span>
+                    <div><h3 class="font-bold text-slate-900 text-sm sm:text-base uppercase">KESEJAHTERAAN SOSIAL DAN PEMBANGUNAN INSAN MADANI</h3></div>
+                </div>
+
+                <div class="subtheme-card bg-slate-50 p-5 rounded-2xl border-2 border-sky-100 hover:border-amber-400 shadow-sm hover:shadow-md transition flex items-start space-x-4">
+                    <span class="w-10 h-10 rounded-xl bg-sky-600 text-white font-extrabold flex items-center justify-center shrink-0 shadow">09</span>
+                    <div><h3 class="font-bold text-slate-900 text-sm sm:text-base uppercase">PERSURATAN, BAHASA DAN BUDAYA MADANI</h3></div>
+                </div>
+
+                <div class="subtheme-card bg-slate-50 p-5 rounded-2xl border-2 border-sky-100 hover:border-amber-400 shadow-sm hover:shadow-md transition flex items-start space-x-4">
+                    <span class="w-10 h-10 rounded-xl bg-sky-600 text-white font-extrabold flex items-center justify-center shrink-0 shadow">10</span>
+                    <div><h3 class="font-bold text-slate-900 text-sm sm:text-base uppercase">GERAKAN ISLAM DAN PEMBINAAN NEGARA MADANI</h3></div>
+                </div>
+
+                <div class="subtheme-card bg-slate-50 p-5 rounded-2xl border-2 border-sky-100 hover:border-amber-400 shadow-sm hover:shadow-md transition flex items-start space-x-4">
+                    <span class="w-10 h-10 rounded-xl bg-sky-600 text-white font-extrabold flex items-center justify-center shrink-0 shadow">11</span>
+                    <div><h3 class="font-bold text-slate-900 text-sm sm:text-base uppercase">TADBIR URUS, INTEGRITI DAN ETIKA MADANI</h3></div>
+                </div>
+
+                <div class="subtheme-card bg-slate-50 p-5 rounded-2xl border-2 border-sky-100 hover:border-amber-400 shadow-sm hover:shadow-md transition flex items-start space-x-4">
+                    <span class="w-10 h-10 rounded-xl bg-sky-600 text-white font-extrabold flex items-center justify-center shrink-0 shadow">12</span>
+                    <div><h3 class="font-bold text-slate-900 text-sm sm:text-base uppercase">NAHDAH KEWANITAAN MADANI</h3></div>
+                </div>
+
+                <div class="subtheme-card bg-slate-50 p-5 rounded-2xl border-2 border-sky-100 hover:border-amber-400 shadow-sm hover:shadow-md transition flex items-start space-x-4">
+                    <span class="w-10 h-10 rounded-xl bg-sky-600 text-white font-extrabold flex items-center justify-center shrink-0 shadow">13</span>
+                    <div><h3 class="font-bold text-slate-900 text-sm sm:text-base uppercase">SAINS, TEKNOLOGI, KELESTARIAN ALAM DAN PEMBANGUNAN MADANI</h3></div>
+                </div>
+
+                <div class="subtheme-card bg-slate-50 p-5 rounded-2xl border-2 border-sky-100 hover:border-amber-400 shadow-sm hover:shadow-md transition flex items-start space-x-4">
+                    <span class="w-10 h-10 rounded-xl bg-sky-600 text-white font-extrabold flex items-center justify-center shrink-0 shadow">14</span>
+                    <div><h3 class="font-bold text-slate-900 text-sm sm:text-base uppercase">MALAYSIA, ASEAN DAN HUBUNGAN ANTARABANGSA</h3></div>
+                </div>
+
+                <div class="subtheme-card bg-slate-50 p-5 rounded-2xl border-2 border-amber-300 hover:border-amber-500 shadow-sm hover:shadow-md transition flex items-start space-x-4 md:col-span-2 lg:col-span-1">
+                    <span class="w-10 h-10 rounded-xl bg-amber-500 text-slate-950 font-extrabold flex items-center justify-center shrink-0 shadow">15</span>
+                    <div><h3 class="font-bold text-slate-900 text-sm sm:text-base uppercase">PEMIKIRAN SIDDIQ FADZIL: WARISAN DAN RELEVENSI KONTEMPORARI</h3></div>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Buku Rujukan Section -->
+    <section id="buku-rujukan" class="py-14 sm:py-20 bg-slate-50 border-t border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <span class="text-xs font-bold text-sky-700 uppercase tracking-widest bg-sky-100 px-3 py-1 rounded-full border border-sky-300">Khazanah Kepustakaan</span>
+                <h2 class="text-2xl sm:text-4xl font-extrabold text-sky-900 mt-3">BUKU RUJUKAN UTAMA</h2>
+                <p class="text-slate-600 text-xs sm:text-sm mt-2">Senarai karya dan terbitan penulisan Prof. Dato’ Dr. Siddiq Fadzil sebagai asas rujukan penyelidikan:</p>
+                <div class="w-20 h-1 bg-amber-400 mx-auto mt-3 rounded-full"></div>
+            </div>
+
+            <!-- Books Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                
+                <!-- Book Item 1 -->
+                <div onclick="showBookDetail('Mengangkat Martabat Umat', '1988', 'Membincangkan gagasan kebangkitan jati diri dan martabat pemikiran ummah menerusi pemahaman pencerahan Islam dan integriti nilai.', 'Fakulti/Peradaban Islam')" class="cursor-pointer bg-gradient-to-b from-slate-50 to-white p-6 rounded-2xl border-2 border-sky-200 shadow-sm hover:border-amber-400 transition hover:-translate-y-1">
+                    <div class="space-y-3">
+                        <span class="bg-sky-600 text-white text-xs font-bold px-3 py-1 rounded-full inline-block">1988</span>
+                        <h3 class="font-bold text-slate-900 text-base leading-snug">Mengangkat Martabat Umat</h3>
+                        <p class="text-xs text-slate-500 line-clamp-2">Membincangkan gagasan kebangkitan jati diri dan martabat pemikiran ummah.</p>
+                        <span class="text-xs text-sky-700 font-bold flex items-center gap-1 pt-1"><i class="fa-solid fa-circle-info"></i> Maklumat Lanjut</span>
+                    </div>
+                </div>
+
+                <!-- Book Item 2 -->
+                <div onclick="showBookDetail('Minda Melayu Baru', '1992', 'Pencerahan minda dan transformasi budaya ilmu masyarakat Melayu kontemporari dalam mendepani arus pemodenan dunia.', 'Pemikiran & Kebudayaan')" class="cursor-pointer bg-gradient-to-b from-slate-50 to-white p-6 rounded-2xl border-2 border-sky-200 shadow-sm hover:border-amber-400 transition hover:-translate-y-1">
+                    <div class="space-y-3">
+                        <span class="bg-sky-600 text-white text-xs font-bold px-3 py-1 rounded-full inline-block">1992</span>
+                        <h3 class="font-bold text-slate-900 text-base leading-snug">Minda Melayu Baru</h3>
+                        <p class="text-xs text-slate-500 line-clamp-2">Pencerahan minda dan transformasi budaya ilmu masyarakat Melayu kontemporari.</p>
+                        <span class="text-xs text-sky-700 font-bold flex items-center gap-1 pt-1"><i class="fa-solid fa-circle-info"></i> Maklumat Lanjut</span>
+                    </div>
+                </div>
+
+                <!-- Book Item 3 -->
+                <div onclick="showBookDetail('Perspektif Qur’ani: Siri Wacana Tematik', '2003', 'Huraian wacana tadabbur dan aplikasi nilai Al-Quran dalam memandu isu sosial dan kemasyarakatan moden.', 'Tafsir & Wacana')" class="cursor-pointer bg-gradient-to-b from-slate-50 to-white p-6 rounded-2xl border-2 border-sky-200 shadow-sm hover:border-amber-400 transition hover:-translate-y-1">
+                    <div class="space-y-3">
+                        <span class="bg-sky-600 text-white text-xs font-bold px-3 py-1 rounded-full inline-block">2003</span>
+                        <h3 class="font-bold text-slate-900 text-base leading-snug">Perspektif Qur’ani: Siri Wacana Tematik</h3>
+                        <p class="text-xs text-slate-500 line-clamp-2">Huraian wacana tadabbur dan aplikasi nilai Al-Quran dalam isu sosial.</p>
+                        <span class="text-xs text-sky-700 font-bold flex items-center gap-1 pt-1"><i class="fa-solid fa-circle-info"></i> Maklumat Lanjut</span>
+                    </div>
+                </div>
+
+                <!-- Book Item 4 -->
+                <div onclick="showBookDetail('Pengurusan Dalam Islam: Menghayati Prinsip dan Nilai', '2005', 'Pengurusan berteraskan etika, nilai amanah dan integriti keorganisasian berlandaskan sunnah.', 'Pentadbiran & Kepimpinan')" class="cursor-pointer bg-gradient-to-b from-slate-50 to-white p-6 rounded-2xl border-2 border-sky-200 shadow-sm hover:border-amber-400 transition hover:-translate-y-1">
+                    <div class="space-y-3">
+                        <span class="bg-sky-600 text-white text-xs font-bold px-3 py-1 rounded-full inline-block">2005</span>
+                        <h3 class="font-bold text-slate-900 text-base leading-snug">Pengurusan Dalam Islam: Menghayati Prinsip dan Nilai</h3>
+                        <p class="text-xs text-slate-500 line-clamp-2">Pengurusan berteraskan etika, nilai amanah dan integriti keorganisasian.</p>
+                        <span class="text-xs text-sky-700 font-bold flex items-center gap-1 pt-1"><i class="fa-solid fa-circle-info"></i> Maklumat Lanjut</span>
+                    </div>
+                </div>
+
+                <!-- Book Item 5 -->
+                <div onclick="showBookDetail('Islam dan Melayu', '2012', 'Perbahasan simbiosis sejarah, tamadun dan persuratan Islam-Melayu sebagai asas peradaban watan.', 'Sejarah & Peradaban')" class="cursor-pointer bg-gradient-to-b from-slate-50 to-white p-6 rounded-2xl border-2 border-sky-200 shadow-sm hover:border-amber-400 transition hover:-translate-y-1">
+                    <div class="space-y-3">
+                        <span class="bg-sky-600 text-white text-xs font-bold px-3 py-1 rounded-full inline-block">2012</span>
+                        <h3 class="font-bold text-slate-900 text-base leading-snug">Islam dan Melayu</h3>
+                        <p class="text-xs text-slate-500 line-clamp-2">Perbahasan simbiosis sejarah, tamadun dan persuratan Islam-Melayu.</p>
+                        <span class="text-xs text-sky-700 font-bold flex items-center gap-1 pt-1"><i class="fa-solid fa-circle-info"></i> Maklumat Lanjut</span>
+                    </div>
+                </div>
+
+                <!-- Book Item 6 -->
+                <div onclick="showBookDetail('Pembinaan Bangsa: Kepelbagaian Dalam Bingkai Kesatuan', '2016', 'Gagasan keharmonian nasional dan perpaduan dalam masyarakat majmuk Malaysia.', 'Masyarakat Majmuk & Harmoni')" class="cursor-pointer bg-gradient-to-b from-slate-50 to-white p-6 rounded-2xl border-2 border-sky-200 shadow-sm hover:border-amber-400 transition hover:-translate-y-1">
+                    <div class="space-y-3">
+                        <span class="bg-sky-600 text-white text-xs font-bold px-3 py-1 rounded-full inline-block">2016</span>
+                        <h3 class="font-bold text-slate-900 text-base leading-snug">Pembinaan Bangsa: Kepelbagaian Dalam Bingkai Kesatuan</h3>
+                        <p class="text-xs text-slate-500 line-clamp-2">Gagasan keharmonian nasional dan perpaduan dalam masyarakat majmuk.</p>
+                        <span class="text-xs text-sky-700 font-bold flex items-center gap-1 pt-1"><i class="fa-solid fa-circle-info"></i> Maklumat Lanjut</span>
+                    </div>
+                </div>
+
+                <!-- Book Item 7 -->
+                <div onclick="showBookDetail('Membina Kesatuan Bangsa: Kerukunan Hidup Bersama Dalam Budaya Damai', '2019', 'Prinsip Fiqh Ta\'ayush dan keharmonian peradaban berasaskan budaya damai dan toleransi aktif.', 'Fiqh Ta\'ayush')" class="cursor-pointer bg-gradient-to-b from-slate-50 to-white p-6 rounded-2xl border-2 border-sky-200 shadow-sm hover:border-amber-400 transition hover:-translate-y-1">
+                    <div class="space-y-3">
+                        <span class="bg-sky-600 text-white text-xs font-bold px-3 py-1 rounded-full inline-block">2019</span>
+                        <h3 class="font-bold text-slate-900 text-base leading-snug">Membina Kesatuan Bangsa: Kerukunan Hidup Bersama</h3>
+                        <p class="text-xs text-slate-500 line-clamp-2">Prinsip Fiqh Ta'ayush dan keharmonian peradaban berasaskan budaya damai.</p>
+                        <span class="text-xs text-sky-700 font-bold flex items-center gap-1 pt-1"><i class="fa-solid fa-circle-info"></i> Maklumat Lanjut</span>
+                    </div>
+                </div>
+
+                <!-- Book Item 8 -->
+                <div onclick="showBookDetail('Pendidikan Al-Hikmah dan Misi Pencerahan', '2021', 'Falsafah pendidikan berhikmah dan pembinaan insan berjiwa merdeka serta berakhlak mulia.', 'Pendidikan Hikmah')" class="cursor-pointer bg-gradient-to-b from-slate-50 to-white p-6 rounded-2xl border-2 border-sky-200 shadow-sm hover:border-amber-400 transition hover:-translate-y-1">
+                    <div class="space-y-3">
+                        <span class="bg-sky-600 text-white text-xs font-bold px-3 py-1 rounded-full inline-block">2021</span>
+                        <h3 class="font-bold text-slate-900 text-base leading-snug">Pendidikan Al-Hikmah dan Misi Pencerahan</h3>
+                        <p class="text-xs text-slate-500 line-clamp-2">Falsafah pendidikan berhikmah dan pembinaan insan berjiwa merdeka.</p>
+                        <span class="text-xs text-sky-700 font-bold flex items-center gap-1 pt-1"><i class="fa-solid fa-circle-info"></i> Maklumat Lanjut</span>
+                    </div>
+                </div>
+
+                <!-- Book Item 9 -->
+                <div onclick="showBookDetail('Kesan dan Pesan dari Al-Haramayn', '2021', 'Catatan ikhtibar, penghayatan spiritual dan ibrah dari tanah suci bagi pembinaan jiwa rohani.', 'Kerohanian & Ibrah')" class="cursor-pointer bg-gradient-to-b from-slate-50 to-white p-6 rounded-2xl border-2 border-sky-200 shadow-sm hover:border-amber-400 transition hover:-translate-y-1">
+                    <div class="space-y-3">
+                        <span class="bg-sky-600 text-white text-xs font-bold px-3 py-1 rounded-full inline-block">2021</span>
+                        <h3 class="font-bold text-slate-900 text-base leading-snug">Kesan dan Pesan dari Al-Haramayn</h3>
+                        <p class="text-xs text-slate-500 line-clamp-2">Catatan ikhtibar, penghayatan spiritual dan ibrah dari tanah suci.</p>
+                        <span class="text-xs text-sky-700 font-bold flex items-center gap-1 pt-1"><i class="fa-solid fa-circle-info"></i> Maklumat Lanjut</span>
+                    </div>
+                </div>
+
+                <!-- Book Item 10 -->
+                <div onclick="showBookDetail('Kaum Ilmuwan dan Misi Pencerahan', '2021', 'Tanggungjawab moral dan akademik para cendekiawan dalam menggerakkan pencerahan masyarakat.', 'Peranan Ilmuwan')" class="cursor-pointer bg-gradient-to-b from-slate-50 to-white p-6 rounded-2xl border-2 border-sky-200 shadow-sm hover:border-amber-400 transition hover:-translate-y-1">
+                    <div class="space-y-3">
+                        <span class="bg-sky-600 text-white text-xs font-bold px-3 py-1 rounded-full inline-block">2021</span>
+                        <h3 class="font-bold text-slate-900 text-base leading-snug">Kaum Ilmuwan dan Misi Pencerahan</h3>
+                        <p class="text-xs text-slate-500 line-clamp-2">Tanggungjawab moral dan akademik para cendekiawan dalam masyarakat.</p>
+                        <span class="text-xs text-sky-700 font-bold flex items-center gap-1 pt-1"><i class="fa-solid fa-circle-info"></i> Maklumat Lanjut</span>
+                    </div>
+                </div>
+
+                <!-- Book Item 11 -->
+                <div onclick="showBookDetail('Fikrah Siddiq Fadzil', '2022', 'Himpunan karya komprehensif pelbagai disiplin ilmu dan pemikiran Madani (Terbitan AKK, KDH).', 'Koleksi Utama')" class="cursor-pointer bg-gradient-to-b from-slate-50 to-white p-6 rounded-2xl border-2 border-amber-300 shadow-md hover:border-amber-500 transition hover:-translate-y-1">
+                    <div class="space-y-3">
+                        <span class="bg-amber-500 text-slate-950 font-bold text-xs px-3 py-1 rounded-full inline-block">2022</span>
+                        <h3 class="font-bold text-slate-900 text-base leading-snug">Fikrah Siddiq Fadzil</h3>
+                        <p class="text-xs text-slate-500 line-clamp-2">Himpunan karya komprehensif pelbagai disiplin ilmu dan pemikiran Madani.</p>
+                        <span class="text-xs text-amber-800 font-bold flex items-center gap-1 pt-1"><i class="fa-solid fa-circle-info"></i> Maklumat Utama</span>
+                    </div>
+                </div>
+
+                <!-- Book Item 12 -->
+                <div onclick="showBookDetail('Maqasid Syariah Dalam Ranah Demokrasi', '2022', 'Aplikasi keadilan Maqasid Syariah dalam konteks tata kelola demokratik dan tadbir urus moden.', 'Maqasid & Demokrasi')" class="cursor-pointer bg-gradient-to-b from-slate-50 to-white p-6 rounded-2xl border-2 border-amber-300 shadow-md hover:border-amber-500 transition hover:-translate-y-1">
+                    <div class="space-y-3">
+                        <span class="bg-amber-500 text-slate-950 font-bold text-xs px-3 py-1 rounded-full inline-block">2022</span>
+                        <h3 class="font-bold text-slate-900 text-base leading-snug">Maqasid Syariah Dalam Ranah Demokrasi</h3>
+                        <p class="text-xs text-slate-500 line-clamp-2">Aplikasi keadilan Maqasid Syariah dalam konteks tata kelola demokratik.</p>
+                        <span class="text-xs text-amber-800 font-bold flex items-center gap-1 pt-1"><i class="fa-solid fa-circle-info"></i> Maklumat Utama</span>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Panduan Penulisan Section -->
+    <section id="panduan-penulisan" class="py-14 sm:py-20 bg-white border-t border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <span class="text-xs font-bold text-sky-700 uppercase tracking-widest bg-sky-100 px-3 py-1 rounded-full border border-sky-300">Format & Spesifikasi Penulisan</span>
+                <h2 class="text-2xl sm:text-4xl font-extrabold text-sky-900 mt-3">PANDUAN PENULISAN MANUSKRIP</h2>
+                <p class="text-slate-600 text-xs sm:text-sm mt-2">Garis panduan rasmi penyediaan abstrak lanjutan dan kertas kerja bagi Simposium Fikrah Siddiq Fadzil (SAF 1.0) 2026:</p>
+                <div class="w-20 h-1 bg-amber-400 mx-auto mt-3 rounded-full"></div>
+            </div>
+
+            <div class="grid lg:grid-cols-12 gap-8 items-start">
+                
+                <!-- Left Details Column -->
+                <div class="lg:col-span-7 space-y-6">
+                    
+                    <!-- Formatting Card -->
+                    <div class="bg-slate-50 p-6 rounded-2xl border border-sky-200 shadow-sm space-y-4">
+                        <h3 class="font-bold text-sky-900 text-lg flex items-center gap-2 border-b border-slate-200 pb-3">
+                            <i class="fa-solid fa-text-height text-amber-500"></i> Format Tipografi & Fon (Times New Roman)
+                        </h3>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left text-xs sm:text-sm">
+                                <thead class="bg-sky-100 text-sky-900 uppercase font-bold border-b border-sky-300">
+                                    <tr>
+                                        <th class="p-2.5">Elemen Manuskrip</th>
+                                        <th class="p-2.5">Saiz Fon</th>
+                                        <th class="p-2.5">Gaya / Format</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-slate-200 text-slate-700">
+                                    <tr>
+                                        <td class="p-2.5 font-semibold">Tajuk Artikel</td>
+                                        <td class="p-2.5">16pt</td>
+                                        <td class="p-2.5"><span class="font-bold bg-slate-200 px-2 py-0.5 rounded">Bold</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-2.5 font-semibold">Nama Pengarang</td>
+                                        <td class="p-2.5">12pt</td>
+                                        <td class="p-2.5"><span class="font-bold bg-slate-200 px-2 py-0.5 rounded">Bold</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-2.5 font-semibold">Afiliasi & Emel Koresponden</td>
+                                        <td class="p-2.5">11pt</td>
+                                        <td class="p-2.5">Biasa (* Serta Emel)</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-2.5 font-semibold">Teks Utama & Persamaan Math</td>
+                                        <td class="p-2.5">10pt</td>
+                                        <td class="p-2.5">Jarak Tunggal (Single Space)</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-2.5 font-semibold">Kapsyen Jadual & Rajah</td>
+                                        <td class="p-2.5">8pt</td>
+                                        <td class="p-2.5">Lengkap Bersama Nombor</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Page Limit & Language -->
+                    <div class="grid sm:grid-cols-2 gap-4">
+                        <div class="bg-slate-50 p-5 rounded-2xl border border-sky-200 shadow-sm space-y-2">
+                            <span class="text-xs font-bold text-amber-600 uppercase tracking-wider block">Bahasa Penulisan</span>
+                            <h4 class="font-bold text-slate-900 text-sm sm:text-base">Bahasa Melayu / Bahasa Inggeris</h4>
+                            <p class="text-xs text-slate-500">Artikel boleh ditulis sepenuhnya dalam Bahasa Melayu atau Bahasa Inggeris.</p>
+                        </div>
+                        <div class="bg-slate-50 p-5 rounded-2xl border border-sky-200 shadow-sm space-y-2">
+                            <span class="text-xs font-bold text-amber-600 uppercase tracking-wider block">Had Halaman & Format</span>
+                            <h4 class="font-bold text-slate-900 text-sm sm:text-base">2 hingga 7 Muka Surat (A4)</h4>
+                            <p class="text-xs text-slate-500">Gunakan templat Abstrak Lanjutan dalam format Microsoft Word (.docx). Manuskrip mesti tidak lebih 7 muka surat.</p>
+                        </div>
+                    </div>
+
+                    <!-- Structure Card -->
+                    <div class="bg-slate-50 p-6 rounded-2xl border border-sky-200 shadow-sm space-y-3">
+                        <h3 class="font-bold text-sky-900 text-lg flex items-center gap-2">
+                            <i class="fa-solid fa-list-check text-sky-600"></i> Komponen Wajib Manuskrip
+                        </h3>
+                        <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 text-xs font-medium text-slate-700">
+                            <div class="bg-white p-2.5 rounded-lg border border-slate-200 shadow-sm">1. Pengenalan</div>
+                            <div class="bg-white p-2.5 rounded-lg border border-slate-200 shadow-sm">2. Metodologi</div>
+                            <div class="bg-white p-2.5 rounded-lg border border-slate-200 shadow-sm">3. Hasil & Perbincangan</div>
+                            <div class="bg-white p-2.5 rounded-lg border border-slate-200 shadow-sm">4. Kesimpulan</div>
+                            <div class="bg-white p-2.5 rounded-lg border border-slate-200 shadow-sm">5. Rujukan (APA v7)</div>
+                            <div class="bg-white p-2.5 rounded-lg border border-slate-200 shadow-sm">6. Biodata Penulis</div>
+                        </div>
+                    </div>
+
+                    <!-- Abstract Rules -->
+                    <div class="bg-amber-50 p-6 rounded-2xl border border-amber-300 space-y-2 text-xs sm:text-sm text-slate-800">
+                        <h4 class="font-bold text-amber-900 flex items-center gap-2">
+                            <i class="fa-solid fa-circle-exclamation text-amber-600"></i> Syarat Penuh Abstrak Lanjutan:
+                        </h4>
+                        <ul class="list-disc list-inside space-y-1 text-slate-700">
+                            <li>Panjang abstrak hendaklah antara <strong>100 hingga 200 patah perkataan</strong>.</li>
+                            <li>Disertakan maksimum <strong>5 kata kunci</strong> yang dipisahkan dengan tanda koma.</li>
+                            <li>Jarak: Langkau satu baris <strong>(single spacing)</strong>.</li>
+                            <li>Gaya rujukan wajib menggunakan format <strong>APA Versi 7</strong>.</li>
+                        </ul>
+                    </div>
+
+                </div>
+
+                <!-- Right Manuscript Visual Preview -->
+                <div class="lg:col-span-5 bg-white p-6 rounded-2xl border-2 border-amber-300 shadow-md space-y-4 sticky top-24">
+                    <span class="text-xs font-bold text-amber-700 uppercase tracking-widest block text-center bg-amber-100 py-1.5 rounded-lg">Pratonton Sampel Templat</span>
+                    
+                    <div class="bg-slate-50 p-5 rounded-xl border border-slate-200 font-serif text-xs space-y-3 text-slate-800 shadow-inner">
+                        <div class="text-center space-y-1 pb-2 border-b border-slate-300">
+                            <p class="font-bold text-sm text-slate-900">TAJUK MANUSKRIP KERTAS KERJA SIMPOSIUM</p>
+                            <p class="font-bold text-xs text-sky-800">[1]* Nama Pengarang Pertama, [2] Nama Pengarang Kedua</p>
+                            <p class="text-[10px] text-slate-500">[1] Afiliasi Pengarang Pertama, [2] Afiliasi Pengarang Kedua</p>
+                            <p class="text-[10px] text-sky-700 font-mono">* emel.pengarang@unisel.edu.my</p>
+                        </div>
+
+                        <div class="space-y-1 bg-white p-3 rounded border border-slate-200">
+                            <p class="font-bold text-[10px] text-slate-900">ABSTRAK LANJUTAN</p>
+                            <p class="text-[10px] text-slate-600 leading-snug">
+                                Abstrak 100-200 patah perkataan yang merangkumi permasalahan, objektif, metodologi, dapatan kajian dan implikasi...
+                            </p>
+                            <p class="text-[10px] text-slate-800 font-semibold pt-1">Kata Kunci: Fikrah Madani, Siddiq Fadzil, Kemajuan, Keharmonian, UNISEL.</p>
+                        </div>
+
+                        <div class="space-y-1">
+                            <p class="font-bold text-[11px] text-slate-900 uppercase">1. PENGENALAN</p>
+                            <p class="text-[10px] text-slate-600 leading-snug">
+                                Teks ditulis menggunakan fon Times New Roman saiz 10, jarak tunggal. Merangkumi kajian literatur dan objektif wacana...
+                            </p>
+                        </div>
+
+                        <div class="space-y-1">
+                            <p class="font-bold text-[11px] text-slate-900 uppercase">2. HASIL DAN PERBINCANGAN</p>
+                            <div class="bg-white p-2 rounded border border-slate-300 my-1 text-center">
+                                <p class="text-[9px] font-mono text-slate-500">Jadual 1: Contoh Format Jadual Dalam Manuskrip (Fon 8pt)</p>
+                                <div class="grid grid-cols-3 text-[9px] font-sans border-t mt-1 pt-1">
+                                    <span class="font-bold">Kaedah</span>
+                                    <span class="font-bold">R²</span>
+                                    <span class="font-bold">Nilai</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="space-y-1">
+                            <p class="font-bold text-[11px] text-slate-900 uppercase">3. RUJUKAN (APA 7th)</p>
+                            <p class="text-[9px] text-slate-500 leading-tight italic">
+                                Mashitah Sulaiman. (2024). Teras Ilmu dalam Meneroka Budaya. USIM.
+                            </p>
+                        </div>
+                    </div>
+
+                    <button onclick="copyTemplateStructure()" class="w-full bg-slate-900 hover:bg-slate-800 text-amber-300 font-bold py-2.5 rounded-xl text-xs flex items-center justify-center gap-2 shadow">
+                        <i class="fa-solid fa-copy"></i> Salin Templat Teks Ringkas
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Penghantaran Abstrak Section -->
+    <section id="penghantaran" class="py-14 sm:py-20 bg-gradient-to-r from-sky-700 via-cyan-700 to-blue-800 text-white relative overflow-hidden">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center space-y-8">
+            
+            <div class="space-y-3">
+                <span class="bg-amber-400 text-slate-950 font-black text-xs px-4 py-1.5 rounded-full uppercase tracking-wider inline-block shadow">PENTING</span>
+                <h2 class="text-2xl sm:text-4xl lg:text-5xl font-black text-white uppercase">PENGHANTARAN ABSTRAK LANJUTAN</h2>
+                <p class="text-sky-100 text-sm sm:text-base max-w-2xl mx-auto">
+                    Semua penghantaran abstrak lanjutan dan kertas kerja lengkap hendaklah dihantar secara terus melalui e-mel rasmi simposium:
+                </p>
+            </div>
+
+            <!-- Email Display Box -->
+            <div class="bg-white text-slate-900 p-6 sm:p-10 rounded-3xl shadow-2xl border-4 border-amber-400 max-w-2xl mx-auto space-y-4">
+                <div class="w-16 h-16 rounded-full bg-amber-100 text-amber-700 flex items-center justify-center text-3xl mx-auto shadow-inner">
+                    <i class="fa-solid fa-paper-plane"></i>
+                </div>
+                
+                <p class="text-xs font-extrabold text-slate-500 uppercase tracking-widest">ALAMAT E-MEL RASMI PENGHANTARAN:</p>
+                
+                <a href="mailto:saf@unisel.edu.my" class="text-2xl sm:text-4xl font-black text-sky-800 hover:text-amber-600 transition block break-all font-mono">
+                    saf@unisel.edu.my
+                </a>
+
+                <div class="pt-4 flex flex-wrap justify-center gap-3">
+                    <button onclick="copyToClipboard('saf@unisel.edu.my', 'E-mel rasmi')" class="bg-sky-700 hover:bg-sky-800 text-white font-bold px-6 py-3 rounded-full text-sm shadow transition flex items-center gap-2">
+                        <i class="fa-solid fa-copy"></i> Salin Alamat E-mel
+                    </button>
+                    
+                </div>
+            </div>
+
+            <p class="text-xs text-sky-200">
+                <i class="fa-solid fa-shield-halved text-amber-300"></i> Pastikan tajuk e-mel anda disertakan tajuk dan sub-tema pilihan (Contoh: <em>[SAF2026] | Tajuk | Sub-Tema [No]</em>).
+            </p>
+
+        </div>
+    </section>
+
+    <!-- Urus Setia & Penganjur Section -->
+    <section id="hubungi" class="py-14 sm:py-20 bg-slate-50 border-t border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <span class="text-xs font-bold text-sky-700 uppercase tracking-widest bg-sky-100 px-3 py-1 rounded-full border border-sky-300">Anjuran & Jawatankuasa</span>
+                <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 mt-2">HUBUNGI URUS SETIA</h2>
+                <p class="text-slate-600 mt-2 text-xs sm:text-sm">Untuk sebarang pertanyaan lanjut berkaitan simposium, sila hubungi jawatankuasa penganjur:</p>
+                <div class="w-20 h-1 bg-amber-400 mx-auto mt-3 rounded-full"></div>
+            </div>
+
+            <!-- Organizers Banner -->
+            <div class="mb-10 text-center space-y-3">
+                <span class="text-xs text-amber-600 uppercase tracking-widest font-bold block">Anjuran Rasmi</span>
+                <div class="flex items-center justify-center gap-4 bg-white p-4 rounded-2xl border border-sky-200 max-w-md mx-auto shadow-sm">
+                    <img src="https://saf.unisel.edu.my/wp-content/uploads/sites/4/2026/07/IPKSF_Logo.png" alt="IPKSF Logo" class="h-12 w-auto object-contain" onerror="this.src='https://placehold.co/180x90/ffffff/005691?text=IPKSF'">
+                    <div class="h-10 w-px bg-slate-200"></div>
+                    <img src="https://saf.unisel.edu.my/wp-content/uploads/sites/4/2026/07/UNISEL_Logo.png" alt="UNISEL Logo" class="h-12 w-auto object-contain" onerror="this.src='https://placehold.co/180x90/ffffff/005691?text=UNISEL'">
+                </div>
+                <h3 class="text-base sm:text-lg font-black text-sky-900">Institut Pemikiran dan Kepemimpinan Siddiq Fadzil (IPKSF)</h3>
+                <p class="text-xs text-slate-500">Universiti Selangor (UNISEL)</p>
+            </div>
+
+            <!-- Key Contacts Grid -->
+            <div class="grid sm:grid-cols-2 gap-6 max-w-4xl mx-auto">
+                
+                <!-- Contact 1 -->
+                <div class="bg-white p-6 rounded-2xl border border-sky-200 shadow-sm flex items-start space-x-4 hover:border-sky-400 transition">
+                    <div class="w-12 h-12 rounded-full bg-gradient-to-tr from-sky-500 to-cyan-500 text-white flex items-center justify-center font-bold text-xl shrink-0 shadow">
+                        <i class="fa-solid fa-user-tie"></i>
+                    </div>
+                    <div class="space-y-1">
+                        <span class="text-xs font-bold text-amber-600 uppercase tracking-wider block">Pengarah SAF 2026</span>
+                        <h4 class="font-bold text-slate-900 text-base sm:text-lg">DR. MUHAMAD RAZAK IDRIS</h4>
+                        <p class="text-xs text-slate-500">Felo Kanan IPKSF, UNISEL</p>
+                        <div class="pt-2 text-xs">
+                            <a href="mailto:muhamadrazak@unisel.edu.my" class="text-sky-700 hover:underline font-semibold flex items-center gap-2 break-all">
+                                <i class="fa-solid fa-envelope text-amber-500"></i> muhamadrazak@unisel.edu.my
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contact 2 -->
+                <div class="bg-white p-6 rounded-2xl border border-sky-200 shadow-sm flex items-start space-x-4 hover:border-sky-400 transition">
+                    <div class="w-12 h-12 rounded-full bg-gradient-to-tr from-sky-600 to-blue-600 text-white flex items-center justify-center font-bold text-xl shrink-0 shadow">
+                        <i class="fa-solid fa-user-gear"></i>
+                    </div>
+                    <div class="space-y-1">
+                        <span class="text-xs font-bold text-amber-600 uppercase tracking-wider block">Timbalan Pengarah SAF 2026</span>
+                        <h4 class="font-bold text-slate-900 text-base sm:text-lg">TS. IZWAN SUHADAK ISHAK</h4>
+                        <p class="text-xs text-slate-500">Timbalan Pengarah IPKSF, UNISEL</p>
+                        <div class="pt-2 text-xs">
+                            <a href="mailto:izwan@unisel.edu.my" class="text-sky-700 hover:underline font-semibold flex items-center gap-2 break-all">
+                                <i class="fa-solid fa-envelope text-amber-500"></i> izwan@unisel.edu.my
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Official Links Box -->
+            <div class="mt-8 bg-white p-6 rounded-2xl text-center max-w-2xl mx-auto border-2 border-amber-400 shadow-sm text-xs sm:text-sm text-slate-700">
+                <span class="font-bold text-sky-800 block mb-2 uppercase tracking-wide">Info Lanjut & Saluran Rasmi Simposium:</span>
+                <div class="flex flex-wrap justify-center gap-4 sm:gap-6 items-center">
+                    <a href="https://saf.unisel.edu.my" target="_blank" rel="noopener noreferrer" class="text-sky-700 hover:text-amber-600 font-bold flex items-center gap-2 text-sm sm:text-base">
+                        <i class="fa-solid fa-globe text-cyan-500"></i> saf.unisel.edu.my
+                    </a>
+                    <span class="text-slate-300 hidden sm:inline">|</span>
+                    <a href="mailto:saf@unisel.edu.my" class="text-sky-700 hover:text-amber-600 font-bold flex items-center gap-2 text-sm sm:text-base">
+                        <i class="fa-solid fa-envelope text-amber-500"></i> saf@unisel.edu.my
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="py-14 sm:py-20 bg-white border-t border-slate-200">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-10">
+                <span class="text-xs font-bold text-sky-700 uppercase tracking-widest bg-sky-100 px-3 py-1 rounded-full border border-sky-300">Soalan Lazim</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-2">SOALAN-SOALAN LAZIM (FAQ)</h2>
+                <div class="w-16 h-1 bg-amber-400 mx-auto mt-3 rounded-full"></div>
+            </div>
+
+            <div class="space-y-4 text-xs sm:text-sm">
+                
+                <div class="border border-slate-200 rounded-2xl overflow-hidden shadow-sm">
+                    <button onclick="toggleFaq(this)" class="w-full text-left p-4 bg-slate-50 hover:bg-slate-100 font-bold text-slate-900 flex justify-between items-center">
+                        <span>Adakah penyertaan dan pembentangan dikenakan sebarang yuran?</span>
+                        <i class="fa-solid fa-chevron-down text-slate-500 transition-transform duration-200"></i>
+                    </button>
+                    <div class="hidden p-4 bg-white text-slate-600 border-t border-slate-100 leading-relaxed">
+                        Penyertaan dan pembentangan kertas kerja dalam Simposium Fikrah Siddiq Fadzil (SAF 1.0) 2026 adalah <strong>PERCUMA</strong> untuk semua penyelidik, akademia dan pembentang yang terpilih.
+                    </div>
+                </div>
+
+                <div class="border border-slate-200 rounded-2xl overflow-hidden shadow-sm">
+                    <button onclick="toggleFaq(this)" class="w-full text-left p-4 bg-slate-50 hover:bg-slate-100 font-bold text-slate-900 flex justify-between items-center">
+                        <span>Bolehkah pembentangan dibuat secara atas talian?</span>
+                        <i class="fa-solid fa-chevron-down text-slate-500 transition-transform duration-200"></i>
+                    </button>
+                    <div class="hidden p-4 bg-white text-slate-600 border-t border-slate-100 leading-relaxed">
+                        Ya. Simposium ini dijalankan secara hibrid — peserta boleh memilih untuk membentang secara fizikal di Dewan Senat UNISEL Bestari Jaya atau secara dalam talian menerusi platfom Google Meet.
+                    </div>
+                </div>
+
+                <div class="border border-slate-200 rounded-2xl overflow-hidden shadow-sm">
+                    <button onclick="toggleFaq(this)" class="w-full text-left p-4 bg-slate-50 hover:bg-slate-100 font-bold text-slate-900 flex justify-between items-center">
+                        <span>Apakah format rujukan yang perlu digunakan?</span>
+                        <i class="fa-solid fa-chevron-down text-slate-500 transition-transform duration-200"></i>
+                    </button>
+                    <div class="hidden p-4 bg-white text-slate-600 border-t border-slate-100 leading-relaxed">
+                        Semua rujukan dan sitasi dalam manuskrip mestilah ditulis mengikut format <strong>APA Versi 7 (American Psychological Association 7th Edition)</strong>.
+                    </div>
+                </div>
+
+                <div class="border border-slate-200 rounded-2xl overflow-hidden shadow-sm">
+                    <button onclick="toggleFaq(this)" class="w-full text-left p-4 bg-slate-50 hover:bg-slate-100 font-bold text-slate-900 flex justify-between items-center">
+                        <span>Bagaimanakah abstrak lanjutan dihantar?</span>
+                        <i class="fa-solid fa-chevron-down text-slate-500 transition-transform duration-200"></i>
+                    </button>
+                    <div class="hidden p-4 bg-white text-slate-600 border-t border-slate-100 leading-relaxed">
+                        Abstrak Lanjutan dalam format Microsoft Word (.docx) hendaklah dihantar terus ke alamat e-mel rasmi urus setia: <a href="mailto:saf@unisel.edu.my" class="text-sky-700 underline font-bold">saf@unisel.edu.my</a> sebelum atau pada 15 Ogos 2026.
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gradient-to-r from-sky-700 via-cyan-700 to-blue-800 text-white py-10 border-t-4 border-amber-400">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-4">
+            
+            <div class="flex items-center justify-center gap-3 bg-white/95 p-2 rounded-xl max-w-xs mx-auto shadow-inner">
+                <img src="https://saf.unisel.edu.my/wp-content/uploads/sites/4/2026/07/IPKSF_Logo.png" alt="IPKSF" class="h-8 w-auto object-contain" onerror="this.src='https://placehold.co/100x50/ffffff/005691?text=IPKSF'">
+                <div class="h-6 w-px bg-slate-300"></div>
+                <img src="https://saf.unisel.edu.my/wp-content/uploads/sites/4/2026/07/UNISEL_Logo.png" alt="UNISEL" class="h-8 w-auto object-contain" onerror="this.src='https://placehold.co/100x50/ffffff/005691?text=UNISEL'">
+            </div>
+
+            <div class="jawi-text text-xl sm:text-2xl text-amber-200 pt-1">
+                سيمفوسيوم فكره صدیق فاضل 2026
+            </div>
+            
+            <p class="text-xs sm:text-sm text-sky-100">
+                &copy; 2026 Institut Pemikiran dan Kepemimpinan Siddiq Fadzil (IPKSF) | Universiti Selangor (UNISEL). Hak Cipta Terpelihara.
+            </p>
+            
+            <p class="text-[11px] sm:text-xs text-sky-200">
+                Laman web rasmi <a href="https://saf.unisel.edu.my" target="_blank">saf.unisel.edu.my</a>  | Penghantaran abstrak ke <a href="mailto:saf@unisel.edu.my" class="text-amber-300 font-bold underline">saf@unisel.edu.my</a>.
+            </p>
+        </div>
+    </footer>
+
+    <!-- Book Detail Modal -->
+    <div id="bookModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 space-y-5 shadow-2xl relative border-2 border-amber-400 transform transition-all">
+            <button onclick="closeBookModal()" class="absolute top-4 right-4 text-slate-400 hover:text-slate-800 text-xl font-bold p-1">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <div class="space-y-2">
+                <span id="modalBookYear" class="bg-sky-600 text-white font-bold text-xs px-3 py-1 rounded-full inline-block">2022</span>
+                <span id="modalBookCategory" class="bg-amber-100 text-amber-900 font-bold text-xs px-3 py-1 rounded-full inline-block">Kategori</span>
+                <h3 id="modalBookTitle" class="text-xl font-extrabold text-sky-900 pt-1 leading-snug">Tajuk Buku</h3>
+            </div>
+
+            <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-1">
+                <p class="text-xs font-bold text-slate-500 uppercase tracking-wider">Ringkasan Fikrah & Kajian:</p>
+                <p id="modalBookDesc" class="text-xs sm:text-sm text-slate-700 leading-relaxed">Penerangan kandungan buku...</p>
+            </div>
+
+            <div class="flex justify-end pt-2">
+                <button onclick="closeBookModal()" class="bg-slate-900 text-white font-bold px-5 py-2 rounded-xl text-xs hover:bg-slate-800 transition">
+                    Tutup
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Submission Helper Modal -->
+    <div id="submissionModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-2xl w-full p-6 sm:p-8 space-y-5 shadow-2xl relative border-2 border-amber-400 max-h-[90vh] overflow-y-auto">
+            <button onclick="closeSubmissionModal()" class="absolute top-4 right-4 text-slate-400 hover:text-slate-800 text-xl font-bold p-1">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <div class="space-y-1">
+                <span class="bg-amber-100 text-amber-900 text-xs font-extrabold px-3 py-1 rounded-full inline-block">Pembantu Penghantaran SAF</span>
+                <h3 class="text-xl sm:text-2xl font-black text-sky-900">Jana Templat E-mel Penyerahan</h3>
+                <p class="text-xs text-slate-500">Isikan maklumat ringkas anda untuk menghasilkan draf e-mel yang tersusun:</p>
+            </div>
+
+            <form id="submissionForm" onsubmit="generateEmailDraft(event)" class="space-y-4 text-xs sm:text-sm">
+                <div class="grid sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block font-bold text-slate-700 mb-1">Nama Penuh Penulis Utama *</label>
+                        <input type="text" id="formAuthor" required placeholder="Dr. / Prof. / Saudara ..." class="w-full p-2.5 rounded-xl border border-slate-300 focus:border-sky-600 focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block font-bold text-slate-700 mb-1">Institusi / Afiliasi *</label>
+                        <input type="text" id="formAffiliation" required placeholder="Contoh: UNISEL / UKM / USIM" class="w-full p-2.5 rounded-xl border border-slate-300 focus:border-sky-600 focus:outline-none">
+                    </div>
+                </div>
+
+                <div class="grid sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block font-bold text-slate-700 mb-1">Nombor Telefon (WhatsApp) *</label>
+                        <input type="text" id="formPhone" required placeholder="Contoh: 012-3456789" class="w-full p-2.5 rounded-xl border border-slate-300 focus:border-sky-600 focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block font-bold text-slate-700 mb-1">Pilihan Sub-Tema *</label>
+                        <select id="formSubtheme" required class="w-full p-2.5 rounded-xl border border-slate-300 focus:border-sky-600 focus:outline-none bg-white">
+                            <option value="01. FALSAFAH NEGARA MADANI">01. FALSAFAH NEGARA MADANI</option>
+                            <option value="02. DAKWAH DAN NEGARA MADANI">02. DAKWAH DAN NEGARA MADANI</option>
+                            <option value="03. PEMBAHARUAN PEMIKIRAN ISLAM">03. PEMBAHARUAN PEMIKIRAN ISLAM</option>
+                            <option value="04. PENDIDIKAN HIKMAH MADANI">04. PENDIDIKAN HIKMAH MADANI</option>
+                            <option value="05. KEPIMPINAN MADANI">05. KEPIMPINAN MADANI</option>
+                            <option value="06. MASYARAKAT MAJMUK DAN KEHARMONIAN MADANI">06. MASYARAKAT MAJMUK DAN KEHARMONIAN</option>
+                            <option value="07. PEMIKIRAN EKONOMI MADANI">07. PEMIKIRAN EKONOMI MADANI</option>
+                            <option value="08. KESEJAHTERAAN SOSIAL DAN PEMBANGUNAN INSAN">08. KESEJAHTERAAN SOSIAL DAN PEMBANGUNAN INSAN</option>
+                            <option value="09. PERSURATAN, BAHASA DAN BUDAYA MADANI">09. PERSURATAN, BAHASA DAN BUDAYA MADANI</option>
+                            <option value="10. GERAKAN ISLAM DAN PEMBINAAN NEGARA MADANI">10. GERAKAN ISLAM DAN PEMBINAAN NEGARA</option>
+                            <option value="11. TADBIR URUS, INTEGRITI DAN ETIKA MADANI">11. TADBIR URUS, INTEGRITI DAN ETIKA</option>
+                            <option value="12. NAHDAH KEWANITAAN MADANI">12. NAHDAH KEWANITAAN MADANI</option>
+                            <option value="13. SAINS, TEKNOLOGI DAN KELESTARIAN ALAM">13. SAINS, TEKNOLOGI DAN KELESTARIAN ALAM</option>
+                            <option value="14. MALAYSIA, ASEAN DAN HUBUNGAN ANTARABANGSA">14. MALAYSIA, ASEAN DAN HUBUNGAN ANTARABANGSA</option>
+                            <option value="15. PEMIKIRAN SIDDIQ FADZIL: WARISAN & RELEVENSI">15. PEMIKIRAN SIDDIQ FADZIL: WARISAN & RELEVENSI</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block font-bold text-slate-700 mb-1">Tajuk Kertas Kerja / Abstrak Lanjutan *</label>
+                    <input type="text" id="formPaperTitle" required placeholder="Masukkan tajuk artikel anda..." class="w-full p-2.5 rounded-xl border border-slate-300 focus:border-sky-600 focus:outline-none">
+                </div>
+
+                <div class="pt-2 flex justify-end gap-3">
+                    <button type="button" onclick="closeSubmissionModal()" class="px-4 py-2 bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold rounded-xl text-xs">
+                        Batal
+                    </button>
+                    <button type="submit" class="px-6 py-2 bg-amber-400 hover:bg-amber-500 text-slate-950 font-extrabold rounded-xl text-xs shadow flex items-center gap-2">
+                        <i class="fa-solid fa-paper-plane"></i> Hantar Melalui E-mel
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast Message Container -->
+    <div id="toast" class="fixed bottom-5 right-5 bg-slate-900 text-white px-5 py-3 rounded-2xl shadow-2xl hidden items-center gap-3 z-50 text-xs sm:text-sm border-2 border-amber-400 transform transition-all duration-300">
+        <i class="fa-solid fa-circle-check text-emerald-400 text-lg"></i>
+        <span id="toastMsg">Mesej disalin!</span>
+    </div>
+
+    <!-- JavaScript Logic -->
+    <script>
+        
+        // Live Countdown Timer to August 15, 2026
+        function updateCountdown() {
+            const targetDate = new Date('August 15, 2026 23:59:59').getTime();
+            const now = new Date().getTime();
+            const difference = targetDate - now;
+
+            const elDays = document.getElementById('cd-days');
+            const elHours = document.getElementById('cd-hours');
+            const elMins = document.getElementById('cd-mins');
+            const elSecs = document.getElementById('cd-secs');
+
+            if (!elDays || !elHours || !elMins || !elSecs) return;
+
+            if (difference > 0) {
+                const days = Math.floor(difference / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((difference % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((difference % (1000 * 60)) / 1000);
+
+                elDays.innerText = String(days).padStart(2, '0');
+                elHours.innerText = String(hours).padStart(2, '0');
+                elMins.innerText = String(minutes).padStart(2, '0');
+                elSecs.innerText = String(seconds).padStart(2, '0');
+            } else {
+                elDays.innerText = '00';
+                elHours.innerText = '00';
+                elMins.innerText = '00';
+                elSecs.innerText = '00';
+            }
+        }
+
+        // Start countdown timer loop
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        
+        if (mobileMenuBtn && mobileMenu) {
+            mobileMenuBtn.addEventListener('click', function() {
+                mobileMenu.classList.toggle('hidden');
+            });
+
+            document.querySelectorAll('.mobile-nav-link').forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                });
+            });
+        }
+
+        // Filter Subthemes Function
+        function filterSubthemes() {
+            const query = document.getElementById('subthemeSearch').value.toLowerCase();
+            const cards = document.querySelectorAll('.subtheme-card');
+
+            cards.forEach(card => {
+                const text = card.innerText.toLowerCase();
+                if (text.includes(query)) {
+                    card.style.display = 'flex';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        // Book Detail Modal Trigger
+        function showBookDetail(title, year, desc, category) {
+            document.getElementById('modalBookTitle').innerText = title;
+            document.getElementById('modalBookYear').innerText = year;
+            document.getElementById('modalBookDesc').innerText = desc;
+            document.getElementById('modalBookCategory').innerText = category;
+            
+            const modal = document.getElementById('bookModal');
+            modal.classList.remove('hidden');
+        }
+
+        function closeBookModal() {
+            document.getElementById('bookModal').classList.add('hidden');
+        }
+
+        // Submission Modal Trigger
+        function openSubmissionModal() {
+            document.getElementById('submissionModal').classList.remove('hidden');
+        }
+
+        function closeSubmissionModal() {
+            document.getElementById('submissionModal').classList.add('hidden');
+        }
+
+        // Email Generator
+        function generateEmailDraft(e) {
+            e.preventDefault();
+            const author = document.getElementById('formAuthor').value;
+            const affiliation = document.getElementById('formAffiliation').value;
+            const phone = document.getElementById('formPhone').value;
+            const subtheme = document.getElementById('formSubtheme').value;
+            const title = document.getElementById('formPaperTitle').value;
+
+            const subject = encodeURIComponent(`[SAF2026 ABSTRAK LANJUTAN] | ${title} | ${subtheme}`);
+            const bodyText = `Urus Setia Simposium Fikrah Siddiq Fadzil (SAF 2026),\n\nBerikut disertakan maklumat penyerahan Abstrak Lanjutan saya untuk SAF 1.0 (2026):\n\n- Nama Penulis: ${author}\n- Afiliasi/Institusi: ${affiliation}\n- No. Telefon: ${phone}\n- Sub-Tema: ${subtheme}\n- Tajuk Abstrak: ${title}\n\nLampiran manuskrip (.docx) disertakan bersama e-mel ini.\n\nSekian, terima kasih.\n\nYang benar,\n${author}`;
+
+            const mailtoUrl = `mailto:saf@unisel.edu.my?subject=${subject}&body=${encodeURIComponent(bodyText)}`;
+            
+            closeSubmissionModal();
+            window.location.href = mailtoUrl;
+            showToast("Aplikasi e-mel anda sedang dibuka...");
+        }
+
+        // FAQ Toggle
+        function toggleFaq(btn) {
+            const content = btn.nextElementSibling;
+            const icon = btn.querySelector('i');
+            content.classList.toggle('hidden');
+            icon.classList.toggle('rotate-180');
+        }
+
+        // Copy template text
+        function copyTemplateStructure() {
+            const text = `TAJUK MANUSKRIP KERTAS KERJA SIMPOSIUM\n[1]* Nama Pengarang, [2] Nama Pengarang Kedua\n[1] Afiliasi 1, [2] Afiliasi 2\n* emel@unisel.edu.my\n\nABSTRAK LANJUTAN\n[Tulis abstrak 100-200 patah perkataan merangkumi Pengenalan, Metodologi, Hasil & Kesimpulan]\n\nKata Kunci: Fikrah Madani, Siddiq Fadzil, UNISEL.\n\n1. PENGENALAN\n2. METODOLOGI\n3. HASIL DAN PERBINCANGAN\n4. KESIMPULAN\n5. RUJUKAN (APA 7th)`;
+            copyToClipboard(text, 'Templat Ringkas');
+        }
+
+        // Copy to clipboard helper function
+        function copyToClipboard(text, label = 'Alamat emel') {
+            const el = document.createElement('textarea');
+            el.value = text;
+            document.body.appendChild(el);
+            el.select();
+            document.execCommand('copy');
+            document.body.removeChild(el);
+            showToast(`${label} disalin ke papan keratan!`);
+        }
+
+        // Show Toast Notification
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toastMsg');
+            if (!toast || !toastMsg) return;
+
+            toastMsg.innerText = message;
+            toast.classList.remove('hidden');
+            toast.classList.add('flex');
+            
+            setTimeout(() => {
+                toast.classList.add('hidden');
+                toast.classList.remove('flex');
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
